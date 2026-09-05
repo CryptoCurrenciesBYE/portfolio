@@ -61,12 +61,27 @@ RunService.Heartbeat:Connect(function(delta)
 	end
 end)
 
+local function Sprinting(Player: Player, Bool: boolean)
+	local character = Player.Character
+	if character then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			sprinters[Player].sprinting = Bool
+			if Bool then
+				sprinters[Player].sprintinterval = 0
+				humanoid.WalkSpeed = 26
+			elseif not Bool then
+				sprinters[Player].sprintinterval = os.clock() + 0.7
+				humanoid.WalkSpeed = 16
+			end
+		end
+	end
+end
+
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local sprintRemote = ReplicatedStorage:WaitForChild("sprint")
 
-sprintRemote.OnServerEvent:Connect(function(player, sprintbool)
-	sprinters[player].sprinting = sprintbool
-end)
+sprintRemote.OnServerEvent:Connect(Sprinting)
 ```
 
 ```lua
