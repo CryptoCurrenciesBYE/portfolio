@@ -70,7 +70,7 @@ local function Sprinting(Player: Player, Bool: boolean)
 			if Bool then
 				sprinters[Player].sprintinterval = 0
 				humanoid.WalkSpeed = 26
-			elseif not Bool then
+			elseif not Bool and humanoid:GetAttribute("Stamina") ~= 0 then
 				sprinters[Player].sprintinterval = os.clock() + 0.7
 				humanoid.WalkSpeed = 16
 			end
@@ -108,5 +108,3 @@ end)
 
 ### Output:
 Play will hold shift and start sprinting and when stamina reaches 0, the player's speed will reach 10 for exhaustion and stamina will slowly start climbing back to 100. Stamina variable was turned into a humanoid attribute for the client's convinence.
-
-  
