@@ -8,3 +8,4 @@ The portfolio of CryptoCurrenciesBYE for Roblox Studio. This displays all the th
 [Sprint.md](Sprint.md) <em>(sprinting with stamina. Stamina variable kept in the humanoid's attribute for the client's convenience)</em>
 
 ## Just For Fun
+[BalloonPop.md](BalloonPop.md) <em>(pops the player like a balloon after jumping).</em>
